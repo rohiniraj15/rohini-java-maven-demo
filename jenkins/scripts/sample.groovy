@@ -1,4 +1,4 @@
-def externalFunction() {
+def externalLogic() {
   echo 'Calling external function....'
   echo 'Success'
 }
