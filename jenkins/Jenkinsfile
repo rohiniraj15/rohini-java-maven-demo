@@ -9,7 +9,7 @@ pipeline {
         maven 'Maven-3.10.3'
     }
     environment {
-        Version :'1.0'
+        Version = '1.0'
     }
     parameters {
         string (name:"Repo", defaultValue : "SimpleJava", description : "Simple Java Maven Project")
