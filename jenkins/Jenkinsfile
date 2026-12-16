@@ -6,7 +6,7 @@ pipeline {
         skipStagesAfterUnstable()
     }
     tools {
-        maven "Maven-3.10.3'
+        maven 'Maven-3.10.3'
     }
     environment {
         Version == "1.0"
