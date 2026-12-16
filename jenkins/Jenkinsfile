@@ -20,8 +20,7 @@ pipeline {
     stages {
         stage('Print Variables declared') {
             steps {
-                echo "Build Paramter Repo = ${params.Repo} and the Environment Variable = ${env.BRANCH_NAME}"
-                echo "Parameter = ${Version} and credentails ${gitHub_Token}"
+                echo "Build Paramter Repo = ${params.Repo} and the Environment Variable = ${env.BRANCH_NAME} ---> Parameter = ${params.Version} and credentails ${env.gitHub_Token}"
             }
         }
         stage ('init function') {
