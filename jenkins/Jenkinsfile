@@ -41,9 +41,9 @@ Stages {
             //Condition Expression
             expression {
                 BRANCH_NAME == "master" || BRANCH_NAME == "feature/.*"
-                echo "Branch is --> $(BRANCH_NAME) and building the application"
+                echo 'Branch is --> "$(BRANCH_NAME)" and building the application'
             }
-            echo "Branch is --> $(BRANCH_NAME) and skipping the build"
+            echo 'Branch is --> "$(BRANCH_NAME)" and skipping the build'
         }
     }
     Stage ("Testing") {
