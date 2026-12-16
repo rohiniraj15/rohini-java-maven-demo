@@ -1,33 +1,58 @@
+// Declaring global variable, can be used in all stages within the pipeline.
+def groovy_variable
 pipeline {
     agent {
         label '!windows'
     }
-    options {
-        skipStagesAfterUnstable()
-    }
+// Declaring tools section - Supports only 3 as of now (Maven, Gradle, JDK)
     tools {
         maven 'Maven-3.10.3'
     }
-    stages {
-        stage('Build') {
-            steps {
-                sh 'mvn -B -DskipTests clean package'
+//Environment variables manually declared. In build variables can be used as ${env.VarName}
+    environment {
+    Type == "Practice Pipeline"
+    CHANGE_AUTHOR = "Rohini"
+}
+// Build with paramters section
+    parameters {
+        //StringType(name, defaultValue, description)
+        string(name:"App", defaultValue:"Java", description:"Sample Java Code")
+        //ChoiceType(name, ChoiceList, descritpion)
+        choice(name:"Version", choices : ["1.0", "1.2", "1.3"], description : "Select any one" )
+        //BooleanType(name, defaultValue, description)
+        booleanParam(name: "deploy", defaultValue = "Yes", description: "Deploy or not")
+    }
+Stages {
+    Stage ("init") {
+        Steps {
+            script {
+                // Creating Object to load script and since it is global variable we can call functions in any stage
+                groovy_variable = load "deliver.sh"
             }
         }
-        stage('Test') {
-            steps {
-                sh 'mvn test'
-            }
-            post {
-                always {
-                    junit 'target/surefire-reports/*.xml'
-                }
-            }
+    }    
+    Stage ("Checking if new changes") {
+        Steps {
+            echo "Calling function to check if new changes made to ${Type} by $(CHANGE_AUTHOR) in branch ${env.BRANCH_NAME}"
         }
-        stage('Deliver') { 
-            steps {
-                sh './jenkins/scripts/deliver.sh' 
+    }
+    Stage ("Building the application") {
+        Steps {
+            //Condition Expression
+            expression {
+                BRANCH_NAME == "master" || BRANCH_NAME == "feature/.*"
+                echo "Branch is --> $(BRANCH_NAME) and building the application"
+            }
+            echo "Branch is --> $(BRANCH_NAME) and skipping the build"
+        }
+    }
+    Stage ("Testing") {
+        Steps {
+            echo "Testing the application"
+            script {
+                sh "deliver.sh"
             }
         }
     }
+}
 }
