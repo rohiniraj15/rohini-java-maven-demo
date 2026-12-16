@@ -43,7 +43,7 @@ pipeline {
         stage ('External Functions') {
             steps {
                 script {
-                    sh "test.sh"
+                    sh "tesh.sh"
                     gv.externalLogic()
                 }
             }
