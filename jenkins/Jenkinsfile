@@ -35,18 +35,12 @@ pipeline {
         stage ('init') {
             steps {
                 script {
-                    groovyObj = load 'sample.groovy'
                     echo 'Loading the external groovy script'
-                }
-            }
-        }
-        stage ('Calling External Functions') {
-            steps {
-                script {
-                   echo 'Callingexternal groovy function'
+                    groovyObj = load 'sample.groovy'
+                    echo 'Callingexternal groovy function'
                     groovyObj.externalFunction()
                 }
-            }  
+            }
         }
         stage('Deploy the app') {
             steps {
