@@ -23,6 +23,14 @@ pipeline {
                 echo "Build Paramter Repo = ${params.Repo} and the Environment Variable = ${env.BRANCH_NAME} ---> Parameter = ${params.Version} and credentails ${env.gitHub_Token}"
             }
         }
+        stage('Build') {
+            steps {
+                expression {
+                    BRANCH_NAME == "feature/.*" || BRANCH_NAME == "master"
+                }
+                echo "Building app"
+            }
+        }        
         stage ('init') {
             steps {
                 script {
@@ -38,14 +46,6 @@ pipeline {
                     gv.externalFunction()
                 }
             }  
-        }
-        stage('Build') {
-            steps {
-                expression {
-                    BRANCH_NAME == "feature/.*" || BRANCH_NAME == "master"
-                }
-                echo "Building app"
-            }
         }
         stage('Deploy the app') {
             steps {
