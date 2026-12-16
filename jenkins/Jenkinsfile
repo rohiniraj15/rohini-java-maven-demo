@@ -1,4 +1,3 @@
-def gv
 pipeline {
     agent {
         label '!windows'
@@ -20,9 +19,9 @@ pipeline {
     }
     stages {
         stage ('init function') {
-            gv = load "sample.groovy"
+            def gv = load 'sample.groovy'
             echo 'Loading the external groovy script and calling its function"
-            gv.test()
+            gv.externalFunction()
         }
         stage('Print Variables') {
             steps {
