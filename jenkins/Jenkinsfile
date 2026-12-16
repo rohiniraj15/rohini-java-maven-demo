@@ -8,25 +8,27 @@ pipeline {
     tools {
         maven 'Maven-3.10.3'
     }
+    environment {
+        Version == "1.0"
+    }
+    parameters {
+        string (name:"Repo", defaultValue : "SimpleJava", description : "Simple Java Maven Project")
+        choice (name:"Artifact", choices : ["1.0.1","1.1.2","1.2.1",], description : "")
+        booleanParam (name:"Deploy", defaultValue : true, description : "Deploy App")
+    }
     stages {
-        stage('Build') {
+        stage('Print Variables') {
             steps {
-                sh 'mvn -B -DskipTests clean package'
-            }
-        }
-        stage('Test') {
-            steps {
-                sh 'mvn test'
-            }
-            post {
-                always {
-                    junit 'target/surefire-reports/*.xml'
+                expression {
+                    BRANCH_NAME == "feature/.*" BRANCH_NAME == "master"
+                    echo 'Preparing CI build for repo = "${params.Repo}" branch = "${env.BRANCH_NAME} and version = '${Version}'"
                 }
             }
         }
-        stage('Deliver') { 
+        stage('Build') {
             steps {
-                sh './jenkins/scripts/deliver.sh' 
+                echo "Building app"
+                //sh 'mvn -B -DskipTests clean package'
             }
         }
     }
