@@ -6,7 +6,7 @@ pipeline {
         skipStagesAfterUnstable()
     }
     tools {
-        maven 'Maven-3.10.3'
+        maven "Maven-3.10.3'
     }
     environment {
         Version == "1.0"
@@ -20,8 +20,8 @@ pipeline {
         stage('Print Variables') {
             steps {
                 expression {
-                    BRANCH_NAME == "feature/.*" BRANCH_NAME == "master"
-                    echo 'Preparing CI build for repo = "${params.Repo}" branch = "${env.BRANCH_NAME} and version = '${Version}'"
+                    BRANCH_NAME == "feature/.*" || BRANCH_NAME == "master"
+                    echo 'Preparing CI build for repo = "${params.Repo}" branch = "${env.BRANCH_NAME}" and version = "${Version}"'
                 }
             }
         }
