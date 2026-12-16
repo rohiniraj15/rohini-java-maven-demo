@@ -10,7 +10,7 @@ pipeline {
     }
 //Environment variables manually declared. In build variables can be used as ${env.VarName}
     environment {
-    TYPE == "Practice Pipeline"
+    TYPE == "Practice_Pipeline"
     CHANGE_AUTHOR = "Rohini"
 }
 // Build with paramters section
@@ -22,22 +22,22 @@ pipeline {
         //BooleanType(name, defaultValue, description)
         booleanParam(name: "deploy", defaultValue = "Yes", description: "Deploy or not")
     }
-Stages {
-    Stage ("init") {
-        Steps {
+stages {
+    stage ("init") {
+        steps {
             script {
                 // Creating Object to load script and since it is global variable we can call functions in any stage
                 groovy_variable = load "deliver.sh"
             }
         }
     }    
-    Stage ("Checking if new changes") {
-        Steps {
+    stage ("Checking if new changes") {
+        steps {
             echo 'Calling function to check if new changes made to "${TYPE}" by "$(CHANGE_AUTHOR)" in branch ${env.BRANCH_NAME}'
         }
     }
-    Stage ("Building the application") {
-        Steps {
+    stage ("Building the application") {
+        steps {
             //Condition Expression
             expression {
                 BRANCH_NAME == "master" || BRANCH_NAME == "feature/.*"
@@ -46,8 +46,8 @@ Stages {
             echo 'Branch is --> "$(BRANCH_NAME)" and skipping the build'
         }
     }
-    Stage ("Testing") {
-        Steps {
+    stage ("Testing") {
+        steps {
             echo "Testing the application"
             script {
                 sh "deliver.sh"
