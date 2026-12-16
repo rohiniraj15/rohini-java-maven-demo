@@ -1,4 +1,4 @@
-def groovyObj
+def gv
 pipeline {
     agent {
         label '!windows'
@@ -36,9 +36,9 @@ pipeline {
             steps {
                 script {
                     echo 'Loading the external groovy script'
-                    groovyObj = load 'sample.groovy'
+                    gv = load 'sample.groovy'
                     echo 'Callingexternal groovy function'
-                    groovyObj.externalFunction()
+                    gv.externalFunction()
                 }
             }
         }
