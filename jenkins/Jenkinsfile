@@ -2,9 +2,9 @@ pipeline {
     agent {
         label '!windows'
     }
-    options {
-        skipStagesAfterUnstable()
-    }
+    //options {
+        //skipStagesAfterUnstable()
+    //}
     tools {
         maven 'Maven-3.10.3'
     }
@@ -23,7 +23,7 @@ pipeline {
                 echo "Build Paramter Repo = ${params.Repo} and the Environment Variable = ${env.BRANCH_NAME} ---> Parameter = ${params.Version} and credentails ${env.gitHub_Token}"
             }
         }
-        stage ('init function') {
+        stage ('init') {
             steps {
                 script {
                     def gv = load 'sample.groovy'
@@ -51,7 +51,7 @@ pipeline {
             steps {
                 withCredentials([
                     usernamePassword(
-                    credentials = 'rohini_token_id',
+                    credentialsID = 'rohini_token_id',
                     userNameVariable = 'USER',
                     passwordVariable = 'PWD'
                     )
