@@ -41,6 +41,13 @@ pipeline {
                 }
             }
         }
+        stage ('External Functions') {
+            steps {
+                script {
+                    gv.externalLogic()
+                }
+            }
+        }    
         stage('Deploy the app') {
             steps {
                 withCredentials([
