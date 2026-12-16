@@ -10,7 +10,6 @@ pipeline {
     }
 //Environment variables manually declared. In build variables can be used as ${env.VarName}
     environment {
-    TYPE == "Practice_Pipeline"
     CHANGE_AUTHOR = "Rohini"
 }
 // Build with paramters section
@@ -33,7 +32,7 @@ stages {
     }    
     stage ("Checking if new changes") {
         steps {
-            echo 'Calling function to check if new changes made to "${TYPE}" by "$(CHANGE_AUTHOR)" in branch ${env.BRANCH_NAME}'
+            echo 'Calling function to check if new changes made by "$(CHANGE_AUTHOR)" in branch ${env.BRANCH_NAME}'
         }
     }
     stage ("Building the application") {
