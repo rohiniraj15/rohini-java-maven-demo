@@ -8,10 +8,8 @@ pipeline {
     tools {
         maven 'Maven-3.10.3'
     }
-    credentials {
-        Server_Credentials = credentials('rohini_token_id')
-    }
     environment {
+        gitHub_Token = credentials('rohini_token_id')
         Version = '1.0'
     }
     parameters {
@@ -23,7 +21,7 @@ pipeline {
         stage('Print Variables') {
             steps {
                 echo "Preparing CI build for repo = ${params.Repo} and the branch = ${env.BRANCH_NAME}"
-                echo "Deploying version = ${Version} with credentails ${Server_Credentials}"
+                echo "Deploying version = ${Version} with credentails ${gitHub_Token}"
             }
         }
         stage('Build') {
