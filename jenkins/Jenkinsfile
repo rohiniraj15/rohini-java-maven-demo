@@ -8,6 +8,9 @@ pipeline {
     tools {
         maven 'Maven-3.10.3'
     }
+    credentials {
+        Server_Credentials = credentials('rohini_token_id')
+    }
     environment {
         Version = '1.0'
     }
@@ -19,7 +22,8 @@ pipeline {
     stages {
         stage('Print Variables') {
             steps {
-                echo "Preparing CI build for repo = ${params.Repo} branch = ${env.BRANCH_NAME} and version = ${Version}"
+                echo "Preparing CI build for repo = ${params.Repo} and the branch = ${env.BRANCH_NAME}"
+                echo "Deploying version = ${Version} with credentails ${Server_Credentials}"
             }
         }
         stage('Build') {
