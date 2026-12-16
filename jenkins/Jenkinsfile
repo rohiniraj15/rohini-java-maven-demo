@@ -37,8 +37,7 @@ pipeline {
                 script {
                     echo 'Loading the external groovy script'
                     gv = load 'sample.groovy'
-                    echo 'Callingexternal groovy function'
-                    gv.externalFunction()
+                    gv.externalLogic()
                 }
             }
         }
