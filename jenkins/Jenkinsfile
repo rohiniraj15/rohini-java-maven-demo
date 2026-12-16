@@ -20,7 +20,7 @@ pipeline {
     stages {
         stage ('init function') {
             def gv = load 'sample.groovy'
-            echo 'Loading the external groovy script and calling its function"
+            echo 'Loading the external groovy script and calling its function'
             gv.externalFunction()
         }
         stage('Print Variables') {
