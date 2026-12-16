@@ -35,6 +35,7 @@ pipeline {
         stage ('init') {
             steps {
                 script {
+                    sh "tesh.sh"
                     echo 'Loading the external groovy script'
                     gv = load 'sample.groovy'
                     echo "Loaded"
@@ -45,7 +46,6 @@ pipeline {
             steps {
                 script {
                     echo "Checking.............."
-                    sh "tesh.sh"
                     gv.externalLogic()
                 }
             }
