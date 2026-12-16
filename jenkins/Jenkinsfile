@@ -37,6 +37,7 @@ pipeline {
                 script {
                     echo 'Loading the external groovy script'
                     gv = load 'sample.groovy'
+                    echo "Loaded"
                 }
             }
         }
