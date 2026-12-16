@@ -19,14 +19,14 @@ pipeline {
     stages {
         stage('Print Variables') {
             steps {
-                expression {
-                    BRANCH_NAME == "feature/.*" || BRANCH_NAME == "master"
-                    echo 'Preparing CI build for repo = "${params.Repo}" branch = "${env.BRANCH_NAME}" and version = "${Version}"'
-                }
+                echo 'Preparing CI build for repo = "${params.Repo}" branch = "${env.BRANCH_NAME}" and version = "${Version}"'
             }
         }
         stage('Build') {
             steps {
+                expression {
+                    BRANCH_NAME == "feature/.*" || BRANCH_NAME == "master"
+                }
                 echo "Building app"
             }
         }
