@@ -18,6 +18,12 @@ pipeline {
         booleanParam (name:"Deploy", defaultValue : true, description : "Deploy App")
     }
     stages {
+        stage('Print Variables declared') {
+            steps {
+                echo "Build Paramter Repo = ${params.Repo} and the Environment Variable = ${env.BRANCH_NAME}"
+                echo "Parameter = ${Version} and credentails ${gitHub_Token}"
+            }
+        }
         stage ('init function') {
             steps {
                 script {
@@ -32,14 +38,7 @@ pipeline {
                    echo 'Callingexternal groovy function'
                     gv.externalFunction()
                 }
-            }
-            
-        }
-        stage('Print Variables') {
-            steps {
-                echo "Preparing CI build for repo = ${params.Repo} and the branch = ${env.BRANCH_NAME}"
-                echo "Deploying version = ${Version} with credentails ${gitHub_Token}"
-            }
+            }  
         }
         stage('Build') {
             steps {
@@ -59,8 +58,7 @@ pipeline {
                     )
                 ])
                 echo 'Deploying app with user = ${USER}'
-            }
-            
+            } 
         }
     }
 }
