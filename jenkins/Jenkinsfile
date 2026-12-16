@@ -1,3 +1,4 @@
+def gv
 pipeline {
     agent {
         label '!windows'
@@ -9,7 +10,7 @@ pipeline {
         maven 'Maven-3.10.3'
     }
     environment {
-        gitHub_Token = credentials('rohini_token_id')
+        //gitHub_Token = credentials('rohini_token_id')
         Version = '1.0'
     }
     parameters {
@@ -18,6 +19,11 @@ pipeline {
         booleanParam (name:"Deploy", defaultValue : true, description : "Deploy App")
     }
     stages {
+        stage ('init function') {
+            gv = load "sample.groovy"
+            echo 'Loading the external groovy script and calling its function"
+            gv.test()
+        }
         stage('Print Variables') {
             steps {
                 echo "Preparing CI build for repo = ${params.Repo} and the branch = ${env.BRANCH_NAME}"
@@ -31,6 +37,19 @@ pipeline {
                 }
                 echo "Building app"
             }
+        }
+        stage('Deploy the app') {
+            steps {
+                withCredentials([
+                    usernamePassword(
+                    credentials = 'rohini_token_id',
+                    userNameVariable = 'USER',
+                    passwordVariable = 'PWD'
+                    )
+                ])
+                echo 'Deploying app with user = ${USER}'
+            }
+            
         }
     }
 }
